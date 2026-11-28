@@ -17,9 +17,9 @@ async def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     
-    backround = pygame.mixer.sound("music/backround.ogg")
-    backround.set_volume(0.2) # from 0 to 1
-    backround.play(-1)
+    background = pygame.mixer.Sound("music/background.ogg")
+    background.set_volume(0.2)
+    background.play(-1)
 
     #loading Graphics
     player_frames = []
