@@ -21,7 +21,8 @@ async def main():
     pygame.mixer.music.load("music/background.ogg")
     pygame.mixer.music.set_volume(0.2) # 0 - 1
     pygame.mixer.music.play(-1) # -1 : loop the .ogg file
-   
+    music_on = True
+
     #loading Graphics
     player_frames = []
 
@@ -94,6 +95,15 @@ async def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_m:
+                    music_on = not music_on
+                    if music_on:
+                        pygame.mixer.music.unpause()
+                    else:
+                        pygame.mixer.music.pause()
+
             if event.type == pygame.KEYDOWN and event.key == pygame.K_r and game_over:
                 player.x, player.y = 300, 280
                 coin_x = random.randint(20, WIDTH - 20)
