@@ -16,7 +16,12 @@ HIT_COOLDOWN = 1200
 async def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
- 
+
+    pygame.mixer.init()
+    pygame.mixer.music.load("music/backround.ogg")
+    pygame.mixer.music.set_volume(0.2) # from 0 to 1
+    pygame.mixer.music.play(-1) # -1: loop the .ogg file
+    
     #loading Graphics
     player_frames = []
 
