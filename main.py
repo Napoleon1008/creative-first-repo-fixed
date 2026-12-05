@@ -2,6 +2,7 @@ import asyncio
 import random
 import pygame  # noqa: F401 — ΜΗΝ το σβήσεις: το pygbag διαβάζει ΜΟΝΟ αυτό το αρχείο για imports
 import time
+from platform import window
 
 random.seed(time.time_ns())
 
@@ -62,6 +63,8 @@ async def main():
     speed = 5
     lives = STARTING_LIVES
     last_hit_time = - HIT_COOLDOWN
+
+    highscore = int(window.localStorage.getItem("highscore") or 0) # "highscore" : 100
 
     enemy_x = 100
     enemy_y = 150
@@ -205,6 +208,9 @@ async def main():
                 game_over = True
                 won = True
                 win_sound.play()
+                if score > highscore:
+                    highscore = score
+                    window.localStorage.setItem("highscore", str(highscore))
 
         # 3) ΖΩΓΡΑΦΙΚΗ
         screen.fill((15, 40, 60))
