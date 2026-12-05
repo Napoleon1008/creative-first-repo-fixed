@@ -24,8 +24,12 @@ async def main():
     music_on = True
 
     coin_sound = pygame.mixer.Sound("music/coin.ogg")
+    hit_sound = pygame.mixer.Sound("music/hit.ogg")
 
+    
     coin_sound.set_volume(0.8)
+    hit_sound.set_volume(0.8)
+
 
     #loading Graphics
     player_frames = []
@@ -181,6 +185,7 @@ async def main():
                 if current_time - last_hit_time >= HIT_COOLDOWN:
                     lives -= 1
                     last_hit_time = current_time
+                    hit_sound.play()
 
                     player.x = 380
                     player.y = 280
