@@ -25,11 +25,11 @@ async def main():
 
     coin_sound = pygame.mixer.Sound("music/coin.ogg")
     hit_sound = pygame.mixer.Sound("music/hit.ogg")
-
+    win_sound = pygame.mixer.Sound("music/win.ogg")
     
     coin_sound.set_volume(0.8)
     hit_sound.set_volume(0.8)
-
+    win_sound.set_volume(0.8)
 
     #loading Graphics
     player_frames = []
@@ -204,6 +204,7 @@ async def main():
             if time_left <= 0 and score >= TARGET_COINS:
                 game_over = True
                 won = True
+                win_sound.play()
 
         # 3) ΖΩΓΡΑΦΙΚΗ
         screen.fill((15, 40, 60))
