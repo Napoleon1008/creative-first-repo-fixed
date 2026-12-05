@@ -19,9 +19,13 @@ async def main():
 
     pygame.mixer.init()
     pygame.mixer.music.load("music/background.ogg")
-    pygame.mixer.music.set_volume(0.2) # 0 - 1
+    pygame.mixer.music.set_volume(0.1) # 0 - 1
     pygame.mixer.music.play(-1) # -1 : loop the .ogg file
     music_on = True
+
+    coin_sound = pygame.mixer.Sound("music/coin.ogg")
+
+    coin_sound.set_volume(0.8)
 
     #loading Graphics
     player_frames = []
@@ -148,6 +152,7 @@ async def main():
             coin_rect = pygame.Rect(coin_x - 15, coin_y - 15, 30, 30)
             
             if player.colliderect(coin_rect):
+                coin_sound.play()
                 score += coin_value
                 coin_x = random.randint(20, WIDTH - 20)
                 coin_y = random.randint(20, HEIGHT - 20)
