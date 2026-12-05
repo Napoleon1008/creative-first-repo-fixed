@@ -251,7 +251,7 @@ async def main():
             highscore_text = font.render(f"High score: {highscore}", True, (184, 115, 51))
 
             screen.blit(end_text, (WIDTH // 2 - end_text.width // 2, HEIGHT // 2 - 40))
-            screen.blit(highscore_text, WIDTH // 2 - end_text.width // 2 - 20, HEIGHT // 2)
+            screen.blit(highscore_text, (WIDTH // 2 - end_text.width // 2 - 20, HEIGHT // 2))
             screen.blit(restart_text, (WIDTH // 2 - restart_text.width // 2, HEIGHT // 2 + 40))
         pygame.display.flip()
 
