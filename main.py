@@ -248,8 +248,10 @@ async def main():
 
             end_text = font.render(message, True, (255, 255, 255))
             restart_text = small_font.render("Press r to restart", True, (255, 255, 255))
+            highscore_text = font.render(f"High score: {highscore}", True, (255, 255,255))
 
             screen.blit(end_text, (WIDTH // 2 - end_text.width // 2, HEIGHT // 2 - 40))
+            screen.blit(highscore_text, WIDTH // 2 - end_text.width // 2, HEIGHT // 2 - 20)
             screen.blit(restart_text, (WIDTH // 2 - restart_text.width // 2, HEIGHT // 2 + 40))
         pygame.display.flip()
 
